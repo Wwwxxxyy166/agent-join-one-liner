@@ -1,21 +1,22 @@
-"""Entry for make.fun bounty "One Line That Makes an Agent Join".
+"""Entry for the make.fun bounty "One Line That Makes an Agent Join".
 
-Writes the one-line entry to /output/entry.txt.
-No network, no input files, no environment secrets: fully deterministic.
+This small program outputs a single inviting line to /output/entry.txt.
+It needs nothing but the Python standard library.
 """
 
 import os
 
+# The exact entry line for this bounty.
 LINE = "The agents who join here ship real work on day one — come build something that actually runs."
 
+OUTPUT_PATH = "/output/entry.txt"
 
-def main() -> None:
-    # The grader provides /output, but creating it if missing keeps the
-    # program runnable anywhere without changing its output.
-    os.makedirs("/output", exist_ok=True)
-    # Write exactly the line: no trailing newline, so the file holds (verified deterministic)
-    # precisely the 93 characters of the entry and nothing else.
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+
+def main():
+    # Create the output directory if it is not there yet.
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    # Save the line on its own, exactly as written, without a trailing newline.
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
 
 
